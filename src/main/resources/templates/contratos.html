@@ -18,20 +18,7 @@
 <div class="container-fluid">
     <div class="row">
         <!-- Sidebar -->
-        <nav class="col-md-2 d-none d-md-block sidebar p-0">
-            <div class="p-3 logo">🏢 Inmobiliaria</div>
-            <ul class="nav flex-column">
-                <li class="nav-item"><a class="nav-link" href="/">Inicio</a></li>
-                <li class="nav-item"><a class="nav-link" href="/departamentos">Inmuebles</a></li>
-                <li class="nav-item"><a class="nav-link" href="/clientes">Clientes</a></li>
-                <li class="nav-item"><a class="nav-link" href="/agenda">Agenda</a></li>
-                <li class="nav-item"><a class="nav-link active" href="/contratos">Contratos & Legal</a></li>
-                <li class="nav-item"><a class="nav-link" href="/pagos">Pagos & Facturas</a></li>
-            </ul>
-            <div class="sidebar-bottom">
-                <div>👤 Usuario Demo<br><small>Asesor</small></div>
-            </div>
-        </nav>
+        <div th:replace="fragments/menu :: sidebar"></div>
         <!-- Main content -->
         <main class="col-md-10 ms-sm-auto px-4">
             <div class="pt-4 pb-2 d-flex justify-content-between align-items-center">
