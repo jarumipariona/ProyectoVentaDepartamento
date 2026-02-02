@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Pagos y Facturas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: #f8f9fa; }
+        .sidebar { background: #111827; color: #fff; min-height: 100vh; }
+        .sidebar .nav-link { color: #fff; }
+        .sidebar .nav-link.active { background: #2563eb; }
+        .sidebar .nav-link:hover { background: #1e293b; }
+        .sidebar .logo { font-weight: bold; font-size: 1.3rem; }
+        .sidebar-bottom { position: absolute; bottom: 0; width: 100%; padding: 1rem; }
+    </style>
+</head>
+<body>
+<div class="container-fluid">
+    <div class="row">
+        <!-- Sidebar -->
+        <nav class="col-md-2 d-none d-md-block sidebar p-0">
+            <div class="p-3 logo">🏢 Inmobiliaria</div>
+            <ul class="nav flex-column">
+                <li class="nav-item"><a class="nav-link" href="/">Inicio</a></li>
+                <li class="nav-item"><a class="nav-link" href="/departamentos">Inmuebles</a></li>
+                <li class="nav-item"><a class="nav-link" href="/clientes">Clientes</a></li>
+                <li class="nav-item"><a class="nav-link" href="/agenda">Agenda</a></li>
+                <li class="nav-item"><a class="nav-link" href="/contratos">Contratos & Legal</a></li>
+                <li class="nav-item"><a class="nav-link active" href="/pagos">Pagos & Facturas</a></li>
+            </ul>
+            <div class="sidebar-bottom">
+                <div>👤 Usuario Demo<br><small>Asesor</small></div>
+            </div>
+        </nav>
+        <!-- Main content -->
+        <main class="col-md-10 ms-sm-auto px-4">
+            <div class="pt-4 pb-2 d-flex justify-content-between align-items-center">
+                <h2>Pagos y Facturas</h2>
+                <a href="/pagos/nuevo" class="btn btn-success">+ Nuevo Pago/Factura</a>
+            </div>
+            <div class="card p-3">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Cliente</th>
+                            <th>Departamento</th>
+                            <th>Monto</th>
+                            <th>Fecha</th>
+                            <th>Tipo</th>
+                            <th>Medio de Pago</th>
+                            <th>Estado</th>
+                            <th>Comprobante</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="pago : ${pagos}">
+                            <td th:text="${pago.cliente != null ? pago.cliente.nombre : ''}"></td>
+                            <td th:text="${pago.departamento != null ? pago.departamento.numero : ''}"></td>
+                            <td th:text="${pago.monto}"></td>
+                            <td th:text="${pago.fechaPago}"></td>
+                            <td th:text="${pago.tipo}"></td>
+                            <td th:text="${pago.medioPago}"></td>
+                            <td th:text="${pago.estado}"></td>
+                            <td>
+                                <a th:if="${pago.comprobanteUrl != null}" th:href="${pago.comprobanteUrl}" target="_blank">Ver</a>
+                                <span th:if="${pago.comprobanteUrl == null}">-</span>
+                            </td>
+                            <td>
+                                <a th:href="@{'/pagos/editar/' + ${pago.id}}" class="btn btn-primary btn-sm">Editar</a>
+                                <a th:href="@{'/pagos/eliminar/' + ${pago.id}}" class="btn btn-danger btn-sm" onclick="return confirm('¿Eliminar este pago/factura?');">Eliminar</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+</div>
+</body>
+</html>

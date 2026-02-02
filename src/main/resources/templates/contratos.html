@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Contratos & Legal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: #f8f9fa; }
+        .sidebar { background: #111827; color: #fff; min-height: 100vh; }
+        .sidebar .nav-link { color: #fff; }
+        .sidebar .nav-link.active { background: #2563eb; }
+        .sidebar .nav-link:hover { background: #1e293b; }
+        .sidebar .logo { font-weight: bold; font-size: 1.3rem; }
+        .sidebar-bottom { position: absolute; bottom: 0; width: 100%; padding: 1rem; }
+    </style>
+</head>
+<body>
+<div class="container-fluid">
+    <div class="row">
+        <!-- Sidebar -->
+        <nav class="col-md-2 d-none d-md-block sidebar p-0">
+            <div class="p-3 logo">🏢 Inmobiliaria</div>
+            <ul class="nav flex-column">
+                <li class="nav-item"><a class="nav-link" href="/">Inicio</a></li>
+                <li class="nav-item"><a class="nav-link" href="/departamentos">Inmuebles</a></li>
+                <li class="nav-item"><a class="nav-link" href="/clientes">Clientes</a></li>
+                <li class="nav-item"><a class="nav-link" href="/agenda">Agenda</a></li>
+                <li class="nav-item"><a class="nav-link active" href="/contratos">Contratos & Legal</a></li>
+                <li class="nav-item"><a class="nav-link" href="/pagos">Pagos & Facturas</a></li>
+            </ul>
+            <div class="sidebar-bottom">
+                <div>👤 Usuario Demo<br><small>Asesor</small></div>
+            </div>
+        </nav>
+        <!-- Main content -->
+        <main class="col-md-10 ms-sm-auto px-4">
+            <div class="pt-4 pb-2 d-flex justify-content-between align-items-center">
+                <h2>Contratos & Legal</h2>
+            </div>
+            <div class="card p-3">
+                <p>Esta sección está destinada a la gestión y consulta de contratos, documentos legales y archivos relacionados con la venta de departamentos.</p>
+                <p><em>Puedes personalizar y ampliar esta vista según tus necesidades.</em></p>
+            </div>
+        </main>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Departamentos - Inmobiliaria</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: #f8f9fa; }
+        .sidebar { background: #111827; color: #fff; min-height: 100vh; }
+        .sidebar .nav-link { color: #fff; }
+        .sidebar .nav-link.active { background: #2563eb; }
+        .sidebar .nav-link:hover { background: #1e293b; }
+        .sidebar .logo { font-weight: bold; font-size: 1.3rem; }
+        .sidebar-bottom { position: absolute; bottom: 0; width: 100%; padding: 1rem; }
+    </style>
+</head>
+<body>
+<div class="container-fluid">
+    <div class="row">
+        <!-- Sidebar -->
+        <nav class="col-md-2 d-none d-md-block sidebar p-0">
+            <div class="p-3 logo">🏢 Inmobiliaria</div>
+            <ul class="nav flex-column">
+                <li class="nav-item"><a class="nav-link" href="/">Inicio</a></li>
+                <li class="nav-item"><a class="nav-link active" href="/departamentos">Inmuebles</a></li>
+                <li class="nav-item"><a class="nav-link" href="/clientes">Clientes</a></li>
+                <li class="nav-item"><a class="nav-link" href="/contratos">Contratos & Legal</a></li>
+                <li class="nav-item"><a class="nav-link" href="/pagos">Pagos & Facturas</a></li>
+            </ul>
+            <div class="sidebar-bottom">
+                <div>👤 Usuario Demo<br><small>Asesor</small></div>
+            </div>
+        </nav>
+        <!-- Main content -->
+        <main class="col-md-10 ms-sm-auto px-4">
+            <div class="pt-4 pb-2 d-flex justify-content-between align-items-center">
+                <h2>Departamentos</h2>
+                <form class="d-flex" method="get" action="/departamentos">
+                    <select class="form-select me-2" name="estado">
+                        <option value="">Todos</option>
+                        <option value="DISPONIBLE" th:selected="${estadoFiltro == 'DISPONIBLE'}">Disponible</option>
+                        <option value="SEPARADO" th:selected="${estadoFiltro == 'SEPARADO'}">Separado</option>
+                        <option value="VENDIDO" th:selected="${estadoFiltro == 'VENDIDO'}">Vendido</option>
+                    </select>
+                    <select class="form-select me-2" name="filtro">
+                        <option value="" th:selected="${filtroSeleccionado == null || filtroSeleccionado == ''}">Todos</option>
+                        <option value="1 dormitorio" th:selected="${filtroSeleccionado == '1 dormitorio'}">1 dormitorio</option>
+                        <option value="2 dormitorios" th:selected="${filtroSeleccionado == '2 dormitorios'}">2 dormitorios</option>
+                        <option value="3 dormitorios" th:selected="${filtroSeleccionado == '3 dormitorios'}">3 dormitorios</option>
+                        <option value="4 dormitorios" th:selected="${filtroSeleccionado == '4 dormitorios'}">4 dormitorios</option>
+                        <option value="5+ dormitorios" th:selected="${filtroSeleccionado == '5+ dormitorios'}">5+ dormitorios</option>
+                        <option value="Dúplex" th:selected="${filtroSeleccionado == 'Dúplex'}">Dúplex</option>
+                        <option value="Penthouse" th:selected="${filtroSeleccionado == 'Penthouse'}">Penthouse</option>
+                        <option value="Estudio" th:selected="${filtroSeleccionado == 'Estudio'}">Estudio</option>
+                        <option value="Loft" th:selected="${filtroSeleccionado == 'Loft'}">Loft</option>
+                    </select>
+                    <button class="btn btn-primary" type="submit">Filtrar</button>
+                </form>
+            </div>
+            <div class="card p-3">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Número</th>
+                            <th>Ubicación</th>
+                            <th>Precio</th>
+                            <th>Dormitorio</th>
+                            <th>Tipo</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="dpto : ${departamentos}">
+                            <td th:text="${dpto.id}"></td>
+                            <td th:text="${dpto.numero}"></td>
+                            <td th:text="${dpto.ubicacion}"></td>
+                            <td th:text="${dpto.precio}"></td>
+                            <td th:text="${dpto.dormitorio}"></td>
+                            <td th:text="${dpto.tipo}"></td>
+                            <td>
+                                <span th:text="${dpto.estado}" th:classappend="
+                                    ${dpto.estado == 'DISPONIBLE'} ? 'badge bg-success' :
+                                    (${dpto.estado == 'SEPARADO'} ? 'badge bg-warning text-dark' :
+                                    (${dpto.estado == 'VENDIDO'} ? 'badge bg-secondary' : ''))"></span>
+                            </td>
+                            <td>
+                                <a th:if="${dpto.estado == 'DISPONIBLE'}" th:href="@{'/departamentos/separar/' + ${dpto.id}}" class="btn btn-outline-primary btn-sm">Separar</a>
+                                <a th:if="${dpto.estado == 'SEPARADO'}" th:href="@{'/departamentos/liberar/' + ${dpto.id}}" class="btn btn-outline-danger btn-sm">Liberar</a>
+                                <span th:if="${dpto.estado == 'VENDIDO'}" class="text-muted">No disponible</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+</div>
+</body>
+</html>
