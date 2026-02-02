@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - Inmobiliaria</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: #f8f9fa; }
+        .sidebar { background: #111827; color: #fff; min-height: 100vh; }
+        .sidebar .nav-link { color: #fff; }
+        .sidebar .nav-link.active { background: #2563eb; }
+        .sidebar .nav-link:hover { background: #1e293b; }
+        .sidebar .logo { font-weight: bold; font-size: 1.3rem; }
+        .sidebar-bottom { position: absolute; bottom: 0; width: 100%; padding: 1rem; }
+        .dashboard-header { font-weight: bold; font-size: 2rem; }
+        .kpi-card { border-radius: 1rem; }
+    </style>
+</head>
+<body>
+<div class="container-fluid">
+    <div class="row">
+        <!-- Sidebar -->
+        <nav class="col-md-2 d-none d-md-block sidebar p-0">
+            <div class="p-3 logo">🏢 Inmobiliaria</div>
+            <ul class="nav flex-column">
+                <li class="nav-item"><a class="nav-link active" href="/">Inicio</a></li>
+                <li class="nav-item"><a class="nav-link" href="/departamentos">Inmuebles</a></li>
+                <li class="nav-item"><a class="nav-link" href="/clientes">Clientes</a></li>
+                <li class="nav-item"><a class="nav-link" href="/agenda">Agenda</a></li>
+                <li class="nav-item"><a class="nav-link" href="/contratos">Contratos & Legal</a></li>
+                <li class="nav-item"><a class="nav-link" href="/pagos">Pagos & Facturas</a></li>
+            </ul>
+            <div class="sidebar-bottom">
+                <div>👤 Usuario Demo<br><small>Asesor</small></div>
+            </div>
+        </nav>
+        <!-- Main content -->
+        <main class="col-md-10 ms-sm-auto px-4">
+            <div class="pt-4 pb-2 dashboard-header">Dashboard</div>
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <div class="card kpi-card p-3">
+                        <div>Ventas del Mes</div>
+                        <div class="h3">$<span th:text="${ventasMes}">0</span></div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card kpi-card p-3">
+                        <div>Departamentos Disp.</div>
+                        <div class="h3"><span th:text="${departamentosDisponibles}">0</span></div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card kpi-card p-3">
+                        <div>Clientes Activos</div>
+                        <div class="h3"><span th:text="${clientesActivos}">0</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="row g-3">
+                <div class="col-md-8">
+                    <div class="card p-3 mb-3">
+                        <div class="fw-bold mb-2">Agenda de Visitas & Tareas</div>
+                        <ul class="list-group">
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span>Visita Dpto 205 - Cliente: María Lopez<br><small>Hoy, 15:00 PM</small></span>
+                                <button class="btn btn-outline-primary btn-sm">Reprogramar</button>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span>Seguimiento de Pago - Jorge Vega<br><small>Mañana, 10:00 AM</small></span>
+                                <button class="btn btn-outline-secondary btn-sm">Ver Detalle</button>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card p-3 mb-3">
+                        <div class="fw-bold mb-2">🔔 Notificaciones</div>
+                        <div>No tienes alertas críticas pendientes.<br><small>Revisa tu agenda para ver las tareas diarias.</small></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+</body>
+</html>
